@@ -1,0 +1,183 @@
+@import "tailwindcss";
+
+:root {
+  --font-pixel: var(--font-pixelify);
+  --font-press: var(--font-press-start);
+  --color-royal: #0f39b9;
+  --color-navy: #232842;
+  --color-gold: #ffc933;
+  --color-lime: #5bf08a;
+}
+
+@theme inline {
+  --font-pixel: var(--font-pixelify);
+  --font-press: var(--font-press-start);
+}
+
+/* Wajib untuk pixel art: mencegah interpolasi blur */
+.pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+
+.font-pixel {
+  font-family: var(--font-pixel), sans-serif;
+}
+
+.font-press {
+  font-family: var(--font-press), monospace;
+}
+
+/* Text outline/shadow tebal khas 16-bit */
+.text-pixel-shadow {
+  text-shadow: 
+    3px 3px 0 #000,
+    -2px -2px 0 #000,
+    2px -2px 0 #000,
+    -2px 2px 0 #000,
+    0 4px 0 #000;
+}
+
+.text-pixel-shadow-sm {
+  text-shadow: 
+    2px 2px 0 #000,
+    -1px -1px 0 #000,
+    1px -1px 0 #000,
+    -1px 1px 0 #000;
+}
+
+/* Pixel Card dengan Solid Offset Shadow & Corner Accents */
+.retro-card {
+  border: 3px solid #000;
+  box-shadow: 5px 5px 0px 0px #000;
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
+  position: relative;
+}
+
+.retro-card:hover {
+  transform: translateY(-4px) rotate(-0.5deg);
+  box-shadow: 7px 7px 0px 0px #000;
+}
+
+/* Retro Interactive Button */
+.retro-btn {
+  border: 3px solid #000;
+  box-shadow: 4px 4px 0px 0px #000;
+  transition: transform 0.1s ease, box-shadow 0.1s ease;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.retro-btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 5px 5px 0px 0px #000;
+}
+
+.retro-btn:active {
+  transform: translateY(2px) translateX(2px);
+  box-shadow: 1px 1px 0px 0px #000;
+}
+
+/* Pixel Grass Strip Divider (Rumput Pixel Bergerigi) */
+.pixel-grass-strip {
+  width: 100%;
+  height: 24px;
+  background-color: #2eb85c;
+  border-top: 4px solid #000;
+  background-image: 
+    linear-gradient(135deg, #4ade80 25%, transparent 25%),
+    linear-gradient(225deg, #4ade80 25%, transparent 25%),
+    linear-gradient(45deg, #166534 25%, transparent 25%),
+    linear-gradient(315deg, #166534 25%, transparent 25%);
+  background-position: 0 0, 12px 0, 12px -12px, 0px 12px;
+  background-size: 24px 24px;
+  box-shadow: inset 0 -4px 0 0 #1b4d29;
+}
+
+/* Stepped Pixel Dividers */
+.pixel-divider-down {
+  width: 100%;
+  height: 16px;
+  background-size: 32px 16px;
+  background-repeat: repeat-x;
+  background-image: linear-gradient(135deg, #232842 25%, transparent 25%),
+                    linear-gradient(225deg, #232842 25%, transparent 25%);
+}
+
+/* Animasi Pergerakan Awan Pixel */
+@keyframes driftClouds {
+  0% { transform: translateX(0); }
+  100% { transform: translateX(-50%); }
+}
+
+.animate-clouds {
+  animation: driftClouds 45s linear infinite;
+  will-change: transform;
+}
+
+/* Animasi Bintang Pixel Berkedip */
+@keyframes starTwinkle {
+  0%, 100% { opacity: 0.2; transform: scale(0.8); }
+  50% { opacity: 1; transform: scale(1.2); }
+}
+
+.animate-star-1 { animation: starTwinkle 2s ease-in-out infinite; }
+.animate-star-2 { animation: starTwinkle 2.8s ease-in-out infinite 0.7s; }
+.animate-star-3 { animation: starTwinkle 3.2s ease-in-out infinite 1.4s; }
+
+/* Animasi Karakter Idle Sprite Bounce */
+@keyframes spriteIdle {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+
+.animate-sprite-bounce {
+  animation: spriteIdle 2s ease-in-out infinite;
+}
+
+/* Animasi Koin Berputar/Mengambang */
+@keyframes coinFloat {
+  0%, 100% { transform: translateY(0) rotate(0deg); }
+  50% { transform: translateY(-5px) rotate(4deg); }
+}
+
+.animate-coin {
+  animation: coinFloat 2.2s ease-in-out infinite;
+}
+
+/* Pixel Corner Notches (Siku-siku pixel di pojok kartu) */
+.pixel-corner-box {
+  position: relative;
+}
+
+.pixel-corner-box::before {
+  content: '';
+  position: absolute;
+  top: 4px;
+  left: 4px;
+  width: 6px;
+  height: 6px;
+  background-color: #ffc933;
+  box-shadow: 
+    calc(100% - 14px) 0 0 0 #ffc933,
+    0 calc(100% - 14px) 0 0 #ffc933,
+    calc(100% - 14px) calc(100% - 14px) 0 0 #ffc933;
+  pointer-events-none;
+  z-index: 10;
+}
+
+/* Prefers Reduced Motion */
+@media (prefers-reduced-motion: reduce) {
+  .animate-clouds,
+  .animate-star-1,
+  .animate-star-2,
+  .animate-star-3,
+  .animate-sprite-bounce,
+  .animate-coin,
+  .retro-card:hover {
+    animation: none !important;
+    transform: none !important;
+  }
+}
