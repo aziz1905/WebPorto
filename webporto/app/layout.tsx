@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
 import { Pixelify_Sans, Press_Start_2P } from 'next/font/google';
+import { Analytics } from '@vercel/analytics/next';
 import './globals.css';
 
 const pixelify = Pixelify_Sans({
@@ -15,9 +16,15 @@ const pressStart = Press_Start_2P({
 });
 
 export const metadata: Metadata = {
-  title: 'Muhamad Aziz Sukandar | Game Dev, Web Developer & IoT',
+  title: 'Muhamad Aziz Sukandar | Game Dev, Web Developer & Embedded Systems',
   description:
-    'Portofolio Muhamad Aziz Sukandar (M. Aziz Sukandar) - Game Developer (Unity, Godot), Web Developer (React, Next.js, PostgreSQL), dan Robotics/IoT Engineer (Arduino, ESP32, LabVIEW).',
+    'Portofolio Muhamad Aziz Sukandar — Mahasiswa Computer Science Universitas Cakrawala (GPA 3.84/4.00). Game Developer (Top 40 Gimersia), Front-End Web, & Robotics/IoT.',
+  openGraph: {
+    title: 'Muhamad Aziz Sukandar | Pixel Portfolio',
+    description:
+      'Game Developer (Rage Ribbit, Pawn Platoon, Tandur), Front-End Web & Embedded Systems.',
+    type: 'website',
+  },
 };
 
 export default function RootLayout({
@@ -32,6 +39,7 @@ export default function RootLayout({
     >
       <body className="bg-[#0e2d9c] text-white min-h-screen font-pixel tracking-wide antialiased selection:bg-[#ffc933] selection:text-black">
         {children}
+        <Analytics />
       </body>
     </html>
   );

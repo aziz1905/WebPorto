@@ -28,9 +28,19 @@
   font-family: var(--font-press), monospace;
 }
 
+/* Subtle 8-bit pixel grid overlay (tidak menimpa background-color) */
+@layer utilities {
+  .pixel-bg-grid {
+    background-image:
+      linear-gradient(rgba(255, 255, 255, 0.045) 1px, transparent 1px),
+      linear-gradient(90deg, rgba(255, 255, 255, 0.045) 1px, transparent 1px);
+    background-size: 16px 16px;
+  }
+}
+
 /* Text outline/shadow tebal khas 16-bit */
 .text-pixel-shadow {
-  text-shadow: 
+  text-shadow:
     3px 3px 0 #000,
     -2px -2px 0 #000,
     2px -2px 0 #000,
@@ -39,71 +49,102 @@
 }
 
 .text-pixel-shadow-sm {
-  text-shadow: 
+  text-shadow:
     2px 2px 0 #000,
     -1px -1px 0 #000,
     1px -1px 0 #000,
     -1px 1px 0 #000;
 }
 
-/* Pixel Card dengan Solid Offset Shadow & Corner Accents */
-.retro-card {
-  border: 3px solid #000;
-  box-shadow: 5px 5px 0px 0px #000;
-  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1);
-  position: relative;
+@layer components {
+  /* 16-Bit Beveled Pixel Panel (highlight atas-kiri, shadow bawah-kanan) */
+  .pixel-panel {
+    border: 4px solid #000;
+    box-shadow:
+      6px 6px 0 0 #000,
+      inset 3px 3px 0 0 rgba(255, 255, 255, 0.16),
+      inset -3px -3px 0 0 rgba(0, 0, 0, 0.35);
+    position: relative;
+  }
+
+  /* Pixel Card dengan 16-bit bevel & solid offset shadow */
+  .retro-card {
+    border: 4px solid #000;
+    box-shadow:
+      6px 6px 0 0 #000,
+      inset 3px 3px 0 0 rgba(255, 255, 255, 0.15),
+      inset -3px -3px 0 0 rgba(0, 0, 0, 0.3);
+    transition: transform 0.12s steps(2), box-shadow 0.12s steps(2);
+    position: relative;
+  }
+
+  .retro-card:hover {
+    transform: translate(-2px, -4px);
+    box-shadow:
+      8px 10px 0 0 #000,
+      inset 3px 3px 0 0 rgba(255, 255, 255, 0.22),
+      inset -3px -3px 0 0 rgba(0, 0, 0, 0.3);
+  }
+
+  /* Retro Interactive Button dengan 16-bit bevel */
+  .retro-btn {
+    border: 3px solid #000;
+    box-shadow:
+      4px 4px 0 0 #000,
+      inset 2px 2px 0 0 rgba(255, 255, 255, 0.35),
+      inset -2px -2px 0 0 rgba(0, 0, 0, 0.25);
+    transition: transform 0.08s steps(2), box-shadow 0.08s steps(2);
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .retro-btn:hover {
+    transform: translate(-1px, -2px);
+    box-shadow:
+      5px 6px 0 0 #000,
+      inset 2px 2px 0 0 rgba(255, 255, 255, 0.45),
+      inset -2px -2px 0 0 rgba(0, 0, 0, 0.25);
+  }
+
+  .retro-btn:active {
+    transform: translate(3px, 3px);
+    box-shadow:
+      1px 1px 0 0 #000,
+      inset 2px 2px 0 0 rgba(0, 0, 0, 0.25);
+  }
 }
 
-.retro-card:hover {
-  transform: translateY(-4px) rotate(-0.5deg);
-  box-shadow: 7px 7px 0px 0px #000;
-}
-
-/* Retro Interactive Button */
-.retro-btn {
-  border: 3px solid #000;
-  box-shadow: 4px 4px 0px 0px #000;
-  transition: transform 0.1s ease, box-shadow 0.1s ease;
-  cursor: pointer;
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-}
-
-.retro-btn:hover {
-  transform: translateY(-2px);
-  box-shadow: 5px 5px 0px 0px #000;
-}
-
-.retro-btn:active {
-  transform: translateY(2px) translateX(2px);
-  box-shadow: 1px 1px 0px 0px #000;
-}
-
-/* Pixel Grass Strip Divider (Rumput Pixel Bergerigi) */
+/* Pixel Grass Strip Divider (Rumput Pixel 2-layer bergerigi ala Mario/SNES) */
 .pixel-grass-strip {
   width: 100%;
-  height: 24px;
+  height: 28px;
   background-color: #2eb85c;
   border-top: 4px solid #000;
-  background-image: 
-    linear-gradient(135deg, #4ade80 25%, transparent 25%),
-    linear-gradient(225deg, #4ade80 25%, transparent 25%),
+  border-bottom: 4px solid #000;
+  background-image:
+    linear-gradient(135deg, #5bf08a 25%, transparent 25%),
+    linear-gradient(225deg, #5bf08a 25%, transparent 25%),
     linear-gradient(45deg, #166534 25%, transparent 25%),
     linear-gradient(315deg, #166534 25%, transparent 25%);
-  background-position: 0 0, 12px 0, 12px -12px, 0px 12px;
+  background-position: 0 0, 12px 0, 12px -12px, 0 12px;
   background-size: 24px 24px;
-  box-shadow: inset 0 -4px 0 0 #1b4d29;
+  box-shadow: inset 0 -6px 0 0 #14532d;
 }
 
-/* Stepped Pixel Dividers */
-.pixel-divider-down {
+/* Pixel Checker Divider antar section */
+.pixel-checker-strip {
   width: 100%;
   height: 16px;
-  background-size: 32px 16px;
-  background-repeat: repeat-x;
-  background-image: linear-gradient(135deg, #232842 25%, transparent 25%),
-                    linear-gradient(225deg, #232842 25%, transparent 25%);
+  border-top: 4px solid #000;
+  border-bottom: 4px solid #000;
+  background-color: #162044;
+  background-image:
+    linear-gradient(45deg, #232842 25%, transparent 25%, transparent 75%, #232842 75%, #232842),
+    linear-gradient(45deg, #232842 25%, transparent 25%, transparent 75%, #232842 75%, #232842);
+  background-position: 0 0, 8px 8px;
+  background-size: 16px 16px;
 }
 
 /* Animasi Pergerakan Awan Pixel */
@@ -117,37 +158,37 @@
   will-change: transform;
 }
 
-/* Animasi Bintang Pixel Berkedip */
+/* Animasi Bintang Pixel Berkedip (stepped agar lebih retro) */
 @keyframes starTwinkle {
-  0%, 100% { opacity: 0.2; transform: scale(0.8); }
-  50% { opacity: 1; transform: scale(1.2); }
+  0%, 100% { opacity: 0.35; transform: scale(0.85); }
+  50% { opacity: 1; transform: scale(1.15); }
 }
 
-.animate-star-1 { animation: starTwinkle 2s ease-in-out infinite; }
-.animate-star-2 { animation: starTwinkle 2.8s ease-in-out infinite 0.7s; }
-.animate-star-3 { animation: starTwinkle 3.2s ease-in-out infinite 1.4s; }
+.animate-star-1 { animation: starTwinkle 1.8s steps(3) infinite; }
+.animate-star-2 { animation: starTwinkle 2.4s steps(3) infinite 0.6s; }
+.animate-star-3 { animation: starTwinkle 3.0s steps(3) infinite 1.2s; }
 
-/* Animasi Karakter Idle Sprite Bounce */
+/* Animasi Karakter Idle Sprite Bounce (stepped!) */
 @keyframes spriteIdle {
   0%, 100% { transform: translateY(0); }
-  50% { transform: translateY(-8px); }
+  50% { transform: translateY(-6px); }
 }
 
 .animate-sprite-bounce {
-  animation: spriteIdle 2s ease-in-out infinite;
+  animation: spriteIdle 1.6s steps(4) infinite;
 }
 
 /* Animasi Koin Berputar/Mengambang */
 @keyframes coinFloat {
-  0%, 100% { transform: translateY(0) rotate(0deg); }
-  50% { transform: translateY(-5px) rotate(4deg); }
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-4px); }
 }
 
 .animate-coin {
-  animation: coinFloat 2.2s ease-in-out infinite;
+  animation: coinFloat 1.4s steps(3) infinite;
 }
 
-/* Pixel Corner Notches (Siku-siku pixel di pojok kartu) */
+/* Pixel Corner Notches (Siku-siku pixel 100% Valid W3C CSS) */
 .pixel-corner-box {
   position: relative;
 }
@@ -155,17 +196,19 @@
 .pixel-corner-box::before {
   content: '';
   position: absolute;
-  top: 4px;
-  left: 4px;
-  width: 6px;
-  height: 6px;
-  background-color: #ffc933;
-  box-shadow: 
-    calc(100% - 14px) 0 0 0 #ffc933,
-    0 calc(100% - 14px) 0 0 #ffc933,
-    calc(100% - 14px) calc(100% - 14px) 0 0 #ffc933;
-  pointer-events-none;
+  top: 6px;
+  left: 6px;
+  right: 6px;
+  bottom: 6px;
+  pointer-events: none;
   z-index: 10;
+  background:
+    linear-gradient(#ffc933, #ffc933) top left,
+    linear-gradient(#ffc933, #ffc933) top right,
+    linear-gradient(#ffc933, #ffc933) bottom left,
+    linear-gradient(#ffc933, #ffc933) bottom right;
+  background-size: 6px 6px;
+  background-repeat: no-repeat;
 }
 
 /* Prefers Reduced Motion */

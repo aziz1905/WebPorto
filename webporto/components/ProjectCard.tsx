@@ -9,22 +9,22 @@ interface ProjectCardProps {
 
 const getCategoryDetails = (category: Project['category']) => {
   switch (category) {
-    case 'game':
+    case 'Game':
       return {
         label: 'GAME_DEV',
         color: 'bg-amber-400 text-black',
       };
-    case 'web':
+    case 'Web':
       return {
         label: 'WEB_APP',
         color: 'bg-cyan-400 text-black',
       };
-    case 'art':
+    case '3D & Art':
       return {
         label: 'PIXEL/3D',
         color: 'bg-pink-400 text-black',
       };
-    case 'iot':
+    case 'IoT / Robotics':
       return {
         label: 'IoT_TECH',
         color: 'bg-emerald-400 text-black',
@@ -43,8 +43,8 @@ const renderLinkButton = (link: ProjectLink) => {
     >
       {link.type === 'github' && <span>🐙 [REPO]</span>}
       {link.type === 'live' && <span>🚀 [DEMO]</span>}
-      {link.type === 'game-build' && <span>🎮 [PLAY]</span>}
-      {link.type === 'artstation' && <span>🎨 [ART]</span>}
+      {(link.type === 'play' || link.type === 'game-build') && <span>🎮 [PLAY]</span>}
+      {(link.type === 'art' || link.type === 'artstation') && <span>🎨 [ART]</span>}
     </a>
   );
 };
@@ -60,7 +60,7 @@ export const ProjectCard: React.FC<ProjectCardProps> = ({ project }) => {
           {cat.label}
         </span>
         <span className="font-pixel text-[9px] text-slate-400">
-          ID: {project.id.padStart(2, '0')}
+          ID: {project.id}
         </span>
       </div>
 

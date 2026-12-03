@@ -1,26 +1,39 @@
 'use client';
 
-import React, { createContext, useContext, useState, useEffect } from 'react';
+import React, { createContext, useContext, useState, useRef, useEffect } from 'react';
+import { PixelTrophy } from '../components/PixelIcons';
+
+export type Language = 'id' | 'en';
 
 export interface Achievement {
   id: string;
   title: string;
   desc: string;
+  descEn: string;
   reward: number;
   unlocked: boolean;
 }
 
+export const BGM_UNLOCK_SCORE = 500;
+
 interface GameContextType {
   coins: number;
   score: number;
+  bgmTargetScore: number;
   soundEnabled: boolean;
+  bgmUnlocked: boolean;
+  bgmPlaying: boolean;
   isNightMode: boolean;
+  lang: Language;
   achievements: Achievement[];
   notification: string | null;
   toggleSound: () => void;
+  toggleBgm: () => void;
   toggleDayNight: () => void;
+  toggleLang: () => void;
   setNightMode: (val: boolean) => void;
   addCoins: (amount?: number) => void;
+  addGameScore: (points: number) => void;
   unlockAchievement: (id: string) => void;
   playCoinSound: () => void;
   playJumpSound: () => void;
@@ -32,53 +45,66 @@ interface GameContextType {
 const GameContext = createContext<GameContextType | undefined>(undefined);
 
 export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children }) => {
-  const [coins, setCoins] = useState(10);
-  const [score, setScore] = useState(1000);
+  const [coins, setCoins] = useState(0);
+  const [score, setScore] = useState(100);
   const [soundEnabled, setSoundEnabled] = useState(true);
+  const [bgmUnlocked, setBgmUnlocked] = useState(false);
+  const [bgmPlaying, setBgmPlaying] = useState(false);
   const [isNightMode, setIsNightMode] = useState(false);
+  const [lang, setLang] = useState<Language>('id');
   const [notification, setNotification] = useState<string | null>(null);
+
+  const audioRef = useRef<HTMLAudioElement | null>(null);
+  const chiptuneTimerRef = useRef<number | null>(null);
+  const bgmUnlockedRef = useRef(false);
 
   const [achievements, setAchievements] = useState<Achievement[]>([
     {
       id: 'FIRST_LOGIN',
       title: 'Press Start',
       desc: 'Mendarat di portofolio M. Aziz Sukandar',
+      descEn: 'Visited M. Aziz Sukandar portfolio',
       reward: 100,
       unlocked: true,
     },
     {
       id: 'DINO_RUNNER',
       title: 'TV Runner Champion',
-      desc: 'Mencapai skor 100+ di mini game TV Dino Runner',
-      reward: 500,
+      desc: 'Mencapai skor 100+ di mini game TV Runner',
+      descEn: 'Reach 100+ score in the TV Runner mini-game',
+      reward: 200,
       unlocked: false,
     },
     {
       id: 'DAY_NIGHT',
       title: 'Night Shift',
       desc: 'Aktifkan mode malam di dashboard',
-      reward: 150,
+      descEn: 'Activate Night Mode on the dashboard',
+      reward: 100,
       unlocked: false,
     },
     {
       id: 'COIN_HUNTER',
       title: 'Coin Hunter',
-      desc: 'Pukul Blok Misteri [?] minimal 5 kali',
-      reward: 250,
+      desc: 'Kumpulkan 5 koin di lintasan lari TV (+10 PTS/koin)',
+      descEn: 'Collect 5 coins on the TV Runner track (+10 PTS/coin)',
+      reward: 100,
       unlocked: false,
     },
     {
       id: 'EXPLORE_PROJECTS',
       title: 'Cartridge Scout',
       desc: 'Jelajahi dan pilih salah satu filter proyek',
-      reward: 150,
+      descEn: 'Explore and filter the project gallery',
+      reward: 100,
       unlocked: false,
     },
     {
       id: 'DOWNLOAD_CV',
       title: 'Recruiter Quest',
       desc: 'Download atau klik tombol Resume / CV',
-      reward: 300,
+      descEn: 'Click or download the Resume / CV',
+      reward: 100,
       unlocked: false,
     },
   ]);
@@ -200,6 +226,102 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     } catch {}
   };
 
+  const stopChiptuneFallback = () => {
+    if (chiptuneTimerRef.current) {
+      window.clearInterval(chiptuneTimerRef.current);
+      chiptuneTimerRef.current = null;
+    }
+  };
+
+  const startChiptuneFallback = () => {
+    stopChiptuneFallback();
+    const melody = [523.25, 659.25, 783.99, 659.25, 880.0, 783.99, 659.25, 587.33];
+    let step = 0;
+    chiptuneTimerRef.current = window.setInterval(() => {
+      try {
+        const ctx = getAudioContext();
+        if (!ctx) return;
+        const now = ctx.currentTime;
+        const osc = ctx.createOscillator();
+        const gain = ctx.createGain();
+        osc.type = 'square';
+        osc.frequency.setValueAtTime(melody[step % melody.length], now);
+        gain.gain.setValueAtTime(0.035, now);
+        gain.gain.exponentialRampToValueAtTime(0.001, now + 0.18);
+        osc.connect(gain);
+        gain.connect(ctx.destination);
+        osc.start(now);
+        osc.stop(now + 0.19);
+        step += 1;
+      } catch {}
+    }, 240);
+  };
+
+  useEffect(() => {
+    return () => {
+      stopChiptuneFallback();
+      if (audioRef.current) {
+        audioRef.current.pause();
+        audioRef.current = null;
+      }
+    };
+  }, []);
+
+  // Cek otomatis apakah BGM sudah terbuka (skor >= 500 PTS atau semua quest selesai)
+  useEffect(() => {
+    const allQuestsDone = achievements.every((a) => a.unlocked);
+    if (!bgmUnlockedRef.current && (score >= BGM_UNLOCK_SCORE || allQuestsDone)) {
+      bgmUnlockedRef.current = true;
+      setBgmUnlocked(true);
+      playLevelUpSound();
+      setNotification(
+        lang === 'id'
+          ? 'BGM TERBUKA! Klik [BGM] di Navbar untuk putar musik!'
+          : 'BGM UNLOCKED! Click [BGM] in the Navbar to play music!'
+      );
+      setTimeout(() => setNotification(null), 4500);
+    }
+  }, [score, achievements, lang]);
+
+  const toggleBgm = () => {
+    if (!bgmUnlocked) {
+      playClickSound();
+      setNotification(
+        lang === 'id'
+          ? `BGM TERKUNCI! Kumpulkan ${BGM_UNLOCK_SCORE} PTS (${score}/${BGM_UNLOCK_SCORE}) atau selesaikan semua Quest!`
+          : `BGM LOCKED! Reach ${BGM_UNLOCK_SCORE} PTS (${score}/${BGM_UNLOCK_SCORE}) or complete all Quests!`
+      );
+      setTimeout(() => setNotification(null), 3500);
+      return;
+    }
+
+    if (bgmPlaying) {
+      if (audioRef.current) {
+        audioRef.current.pause();
+      }
+      stopChiptuneFallback();
+      setBgmPlaying(false);
+      return;
+    }
+
+    if (!audioRef.current) {
+      const audio = new Audio('/audio/bgm.mp3');
+      audio.loop = true;
+      audio.volume = 0.25;
+      audioRef.current = audio;
+    }
+
+    audioRef.current
+      .play()
+      .then(() => {
+        setBgmPlaying(true);
+      })
+      .catch(() => {
+        startChiptuneFallback();
+        setBgmPlaying(true);
+      });
+  };
+
   const toggleSound = () => {
     setSoundEnabled((prev) => !prev);
   };
@@ -213,17 +335,31 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     playClickSound();
   };
 
+  const toggleLang = () => {
+    setLang((prev) => (prev === 'id' ? 'en' : 'id'));
+    playClickSound();
+  };
+
   const setNightMode = (val: boolean) => {
     setIsNightMode(val);
   };
 
+  // Setiap koin di mini-game bernilai 10 poin!
   const addCoins = (amount = 1) => {
-    setCoins((prev) => prev + amount);
-    setScore((prev) => prev + amount * 100);
+    setCoins((prev) => {
+      const next = prev + amount;
+      if (next >= 5) {
+        unlockAchievement('COIN_HUNTER');
+      }
+      return next;
+    });
+    setScore((prev) => prev + amount * 10);
     playCoinSound();
+  };
 
-    if (coins + amount >= 15) {
-      unlockAchievement('COIN_HUNTER');
+  const addGameScore = (points: number) => {
+    if (points > 0) {
+      setScore((prev) => prev + points);
     }
   };
 
@@ -231,7 +367,7 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     setAchievements((prev) =>
       prev.map((ach) => {
         if (ach.id === id && !ach.unlocked) {
-          setNotification(`★ UNLOCKED: ${ach.title} (+${ach.reward} PTS)!`);
+          setNotification(`UNLOCKED: ${ach.title} (+${ach.reward} PTS)`);
           setScore((s) => s + ach.reward);
           playLevelUpSound();
           setTimeout(() => setNotification(null), 3500);
@@ -247,14 +383,21 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       value={{
         coins,
         score,
+        bgmTargetScore: BGM_UNLOCK_SCORE,
         soundEnabled,
+        bgmUnlocked,
+        bgmPlaying,
         isNightMode,
+        lang,
         achievements,
         notification,
         toggleSound,
+        toggleBgm,
         toggleDayNight,
+        toggleLang,
         setNightMode,
         addCoins,
+        addGameScore,
         unlockAchievement,
         playCoinSound,
         playJumpSound,
@@ -268,11 +411,11 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
       {/* Floating Retro Achievement Toast */}
       {notification && (
         <div className="fixed top-20 right-6 z-50 animate-bounce">
-          <div className="bg-[#ffc933] text-black border-4 border-black p-3 font-press text-xs shadow-[5px_5px_0_#000] flex items-center gap-2">
-            <span className="text-xl">🏆</span>
+          <div className="pixel-panel bg-[#ffc933] text-black p-3 font-press text-[10px] flex items-center gap-3">
+            <PixelTrophy size={22} />
             <div>
-              <span className="block font-bold text-[10px]">ACHIEVEMENT GET!</span>
-              <span className="block text-xs">{notification}</span>
+              <span className="block font-bold text-[9px]">ACHIEVEMENT GET!</span>
+              <span className="block text-[10px] mt-0.5">{notification}</span>
             </div>
           </div>
         </div>

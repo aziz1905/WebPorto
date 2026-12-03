@@ -18,12 +18,12 @@ const techGroups = [
     skills: ['Blender 3D', 'Aseprite', 'Krita', 'Substance Painter', 'Sprite Sheets', 'PBR Materials'],
   },
   {
-    title: 'FULL-STACK WEB',
+    title: 'FRONTEND WEB',
     classRole: 'CLASS: CODE MAGE',
     icon: '💻',
     borderBadge: 'border-cyan-400 bg-cyan-400 text-black',
     description: 'Aplikasi web type-safe, performa tinggi, dan database relasional modern.',
-    skills: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Node.js', 'PostgreSQL', 'Prisma ORM'],
+    skills: ['Next.js 16', 'React 19', 'TypeScript', 'Tailwind CSS', 'Node.js'],
   },
   {
     title: 'IoT & EMBEDDED',

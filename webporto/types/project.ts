@@ -1,18 +1,22 @@
-export type ProjectCategory = 'all' | 'game' | 'web' | 'art' | 'iot';
+export type ProjectCategory = 'all' | 'Game' | 'Web' | 'IoT / Robotics' | '3D & Art';
 
 export interface ProjectLink {
   label: string;
   url: string;
-  type: 'live' | 'github' | 'game-build' | 'artstation';
+  type: 'play' | 'github' | 'live' | 'art' | 'game-build' | 'artstation';
 }
 
-export interface Project {
+export interface ProjectItem {
   id: string;
   title: string;
+  category: 'Game' | 'Web' | 'IoT / Robotics' | '3D & Art';
   summary: string;
-  category: Exclude<ProjectCategory, 'all'>;
   thumbnail: string;
   tags: string[];
   links: ProjectLink[];
   featured?: boolean;
+  highlightBadge?: string;
 }
+
+// Alias untuk kompatibilitas ke belakang
+export type Project = ProjectItem;
