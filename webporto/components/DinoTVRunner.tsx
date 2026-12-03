@@ -291,7 +291,7 @@ export const DinoTVRunner: React.FC = () => {
   return (
     <div className="relative w-full select-none z-20">
       {/* PETUNJUK & HUD MINI-GAME RAPI TEPAT DI ATAS TRACK GAMIFIKASI */}
-      <div className="max-w-7xl xl:max-w-[1440px] mx-auto px-6 pb-2">
+      <div className="max-w-6xl mx-auto px-6 sm:px-10 pb-2">
         <div className="flex flex-wrap items-center justify-between gap-2 px-3 py-2 bg-[#0a1438]/90 border-3 border-black shadow-[4px_4px_0_#000]">
           {/* Kiri: Petunjuk Kontrol Rapi (1 baris, jelas, di dekat game) */}
           <div className="flex flex-wrap items-center gap-x-4 gap-y-1.5 font-press text-[9px] text-white">

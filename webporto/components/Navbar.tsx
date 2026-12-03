@@ -138,7 +138,7 @@ export const Navbar: React.FC = () => {
         </div>
       </div>
 
-      <div className="max-w-7xl xl:max-w-[1440px] mx-auto px-5 h-16 flex items-center justify-between">
+      <div className="max-w-6xl mx-auto px-5 h-16 flex items-center justify-between">
         {/* Sisi Kiri: Icon TV Pixel + Nama */}
         <a href="#hero" className="flex items-center gap-3 group">
           <div className="w-10 h-10 bg-[#ffc933] border-3 border-black shadow-[3px_3px_0_#000] flex items-center justify-center group-hover:scale-105 transition-transform relative">

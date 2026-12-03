@@ -134,12 +134,12 @@ export const HeroSection: React.FC = () => {
       </div>
 
       {/* 4. MAIN HERO CONTENT */}
-      <div className="relative z-10 max-w-7xl xl:max-w-[1440px] mx-auto px-6 pt-16 pb-8 md:pt-20 md:pb-10">
+      <div className="relative z-10 max-w-6xl mx-auto px-6 sm:px-10 pt-16 pb-8 md:pt-20 md:pb-10">
         <div className="grid grid-cols-1 md:grid-cols-12 gap-8 items-center">
           {/* Sisi Kiri: Foto Profil Pixel */}
           <div className="md:col-span-4 flex flex-col items-center md:items-start">
             <div className="relative group">
-              <div className="absolute -top-11 -left-2 sm:-left-6 z-30 animate-sprite-bounce">
+              <div className="absolute -top-11 left-0 z-30 animate-sprite-bounce">
                 <div className="relative bg-[#fef8e7] text-black px-3 py-1.5 border-3 border-black font-press text-[8px] sm:text-[9px] font-bold shadow-[3px_3px_0_#000] inline-flex items-center gap-1.5 whitespace-nowrap">
                   <span>{lang === 'id' ? 'HALO! AYO BERKARYA!' : "HELLO! LET'S BUILD!"}</span>
                   <PixelGamepad size={13} />
