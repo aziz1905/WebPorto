@@ -69,9 +69,9 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     },
     {
       id: 'DINO_RUNNER',
-      title: 'TV Runner Champion',
-      desc: 'Mencapai skor 100+ di mini game TV Runner',
-      descEn: 'Reach 100+ score in the TV Runner mini-game',
+      title: 'Rage Ribbit Champion',
+      desc: 'Mencapai skor 100+ di mini game Kodok Runner',
+      descEn: 'Reach 100+ score in the Frog Runner mini-game',
       reward: 200,
       unlocked: false,
     },
@@ -86,8 +86,8 @@ export const GameProvider: React.FC<{ children: React.ReactNode }> = ({ children
     {
       id: 'COIN_HUNTER',
       title: 'Coin Hunter',
-      desc: 'Kumpulkan 5 koin di lintasan lari TV (+10 PTS/koin)',
-      descEn: 'Collect 5 coins on the TV Runner track (+10 PTS/coin)',
+      desc: 'Kumpulkan 5 koin di lintasan Kodok (+10 PTS/koin)',
+      descEn: 'Collect 5 coins on the Frog Runner track (+10 PTS/coin)',
       reward: 100,
       unlocked: false,
     },

@@ -219,10 +219,10 @@ export const DinoTVRunner: React.FC = () => {
       }
 
       const tvBox = {
-        left: 70,
-        right: 70 + 44,
+        left: 76,
+        right: 122,
         bottom: tvYRef.current,
-        top: tvYRef.current + 42,
+        top: tvYRef.current + 78,
       };
 
       coinsRef.current.forEach((coin) => {
@@ -327,11 +327,11 @@ export const DinoTVRunner: React.FC = () => {
         </div>
       </div>
 
-      {/* TRACK LARI TV (CLICKABLE AREA - DINAMIS PENUH SELEBAR LAYAR) */}
+      {/* TRACK LARI KODOK (CLICKABLE AREA - DINAMIS PENUH SELEBAR LAYAR) */}
       <div
         ref={trackRef}
         onClick={jump}
-        className="relative w-full h-36 cursor-pointer overflow-hidden"
+        className="relative w-full h-44 cursor-pointer overflow-hidden"
         title="Tekan [SPACE] atau Klik di area lintasan untuk melompat!"
       >
         {/* Partikel Efek Koin +100 saat Diambil */}
@@ -368,53 +368,24 @@ export const DinoTVRunner: React.FC = () => {
           );
         })}
 
-        {/* KARAKTER: TV CRT Retro Berkaki dengan Foto M. Aziz Sukandar */}
+        {/* KARAKTER: Kodok Rage Ribbit 2x Lebih Besar, Shadow Bawaan Di-Cut & Menapak Pas di Rumput */}
         <div
-          className="absolute left-[70px] z-30 flex flex-col items-center"
+          className="absolute left-[40px] z-30 pointer-events-none"
           style={{
             bottom: `${tvY}px`,
             transition: isJumping ? 'none' : 'bottom 0.05s linear',
           }}
         >
-          {/* Antena TV */}
-          <div className="flex items-end justify-center w-8 h-3.5 relative">
-            <div className="w-0.5 h-3.5 bg-black -rotate-25 origin-bottom" />
-            <div className="w-1.5 h-1.5 bg-[#ff3b5c] border border-black -translate-y-2.5 -translate-x-1" />
-            <div className="w-0.5 h-3.5 bg-black rotate-25 origin-bottom ml-1" />
-            <div className="w-1.5 h-1.5 bg-[#4ee2ec] border border-black -translate-y-2.5 translate-x-1" />
-          </div>
-
-          {/* Bodi Televisi Retro */}
-          <div className="w-12 h-10 bg-[#ffc933] border-3 border-black shadow-[2px_2px_0_#000] p-1 flex items-center justify-between relative">
-            {/* Layar Kaca TV Berisi Foto M. Aziz Sukandar */}
-            <div className="w-7 h-7 bg-black border border-black overflow-hidden relative">
-              <img
-                src="/profile.jpg"
-                alt="M. Aziz Sukandar TV Face"
-                className="w-full h-full object-cover object-top pixelated"
-              />
-              <div className="absolute inset-0 bg-gradient-to-b from-white/25 via-transparent to-black/30 pointer-events-none" />
-            </div>
-
-            {/* Knobs TV */}
-            <div className="flex flex-col gap-1 pr-0.5">
-              <div className="w-2 h-2 bg-black" />
-              <div className="w-2 h-2 bg-black" />
-              <div className="w-2 h-1 bg-[#ff3b5c] border border-black" />
-            </div>
-          </div>
-
-          {/* Kaki Berlari Bergantian */}
-          <div className="w-10 flex justify-between px-2 pt-0.5">
-            <div
-              className={`w-1.5 h-2.5 bg-black transition-transform ${
-                legFrame === 0 ? '-rotate-20' : 'rotate-20'
-              }`}
-            />
-            <div
-              className={`w-1.5 h-2.5 bg-black transition-transform ${
-                legFrame === 0 ? 'rotate-20' : '-rotate-20'
-              }`}
+          {/* Wrapper clip tepat di y=476/640 (95px dari 128px) agar shadow & ruang kosong bawah hilang 100% */}
+          <div
+            className={`w-[128px] h-[95px] overflow-hidden transition-transform duration-75 origin-bottom ${
+              isJumping ? '-rotate-10' : ''
+            }`}
+          >
+            <img
+              src="/3d.pixle/Kodok2R.gif"
+              alt="Rage Ribbit Frog Runner"
+              className="w-[128px] h-[128px] max-w-none pixelated"
             />
           </div>
         </div>
